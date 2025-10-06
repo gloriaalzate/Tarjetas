@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Dra. Olga</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-container {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .cake-icon {
+            font-size: 80px;
+            margin-top: 10px;
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        .music-start-btn {
+            background: white;
+            color: #764ba2;
+            border: 3px solid white;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: pulseBtn 2s ease-in-out infinite;
+        }
+
+        .music-start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .music-start-btn.playing {
+            background: #4CAF50;
+            color: white;
+            animation: none;
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes rotate {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .content {
+            padding: 40px;
+            background: linear-gradient(to bottom, #fff 0%, #f8f9ff 100%);
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 5px solid #f5576c;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.3);
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+            background: white;
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 25px rgba(245, 87, 108, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 35px rgba(245, 87, 108, 0.6);
+            }
+        }
+
+        .profile-name {
+            font-size: 2em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .video-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-title {
+            text-align: center;
+            color: #764ba2;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .video-button-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .play-video-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 30px 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .play-video-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.6);
+        }
+
+        .play-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .video-text {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .video-subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .message-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #f5576c;
+            line-height: 1.8;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.05em;
+            margin: 30px 0;
+        }
+
+        .message-box p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #764ba2;
+            font-weight: 600;
+            margin-top: 25px;
+            font-size: 1.1em;
+        }
+
+        .team-logo {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(57, 169, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .team-logo-text {
+            font-weight: bold;
+            color: #39a900;
+            font-size: 1.4em;
+        }
+
+        .decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 40px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .balloon:nth-child(1) {
+            top: 10%;
+            left: 5%;
+        }
+
+        .balloon:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            animation-delay: 0.5s;
+        }
+
+        .balloon:nth-child(3) {
+            top: 60%;
+            left: 10%;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(4) {
+            top: 70%;
+            right: 5%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 25px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(800px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .audio-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 35px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .content {
+                padding: 20px;
+            }
+            .profile-icon {
+                width: 120px;
+                height: 120px;
+                font-size: 60px;
+            }
+            .play-video-btn {
+                padding: 20px 30px;
+                font-size: 1em;
+            }
+            .play-icon {
+                font-size: 2em;
+            }
+            .audio-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="decorations" id="decorations">
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+        </div>
+
+        <div class="header">
+            <h1>Feliz Cumpleaños Dra. Olga</h1>
+            <div class="cake-icon">🎂</div>
+            <button class="music-start-btn" id="musicStartBtn">
+                🎵 Iniciar Música 🎵
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="profile-section">
+                <div class="profile-icon">
+                    <img src="cumple.jpeg" alt="Dra. Olga" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2260%22 text-anchor=%22middle%22 dy=%22.3em%22%3E👩%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="profile-name">Dra. OLGA</div>
+            </div>
+
+            <div class="video-section">
+                <div class="video-title">🎵 Una canción especial para ti 🎵</div>
+                <div class="video-button-container">
+                    <button class="play-video-btn" id="playVideoBtn">
+                        <div class="play-icon">🎬</div>
+                        <div class="video-text">Ver Video Musical</div>
+                        <div class="video-subtitle">"Que Dios Te Bendiga" - Pipe Peláez</div>
+                    </button>
+                    <p style="text-align: center; color: #764ba2; margin-top: 15px; font-size: 0.9em;">
+                        Haz clic para ver el video en YouTube
+                    </p>
+                </div>
+            </div>
+
+            <div class="message-box">
+                <p><strong>Hoy celebramos un día maravilloso que Dios nos regala: el cumpleaños de nuestra querida Dra. Olga.</strong></p>
+                
+                <p>Tener una líder con dones tan especiales como la <span class="highlight">empatía</span>, la <span class="highlight">perseverancia</span>, el <span class="highlight">cariño</span> y la <span class="highlight">dedicación constante</span> es una verdadera bendición. Siempre está atenta a nuestras dudas e inquietudes, acompañándonos en cada paso de este proyecto educativo donde cada uno cumple un rol fundamental.</p>
+                
+                <p>Dra. Olga, usted no es solo quien nos guía en nuestras tareas; es una <span class="highlight">amiga</span> que nos escucha y nos ayuda a encontrar soluciones. Gracias por su apoyo incondicional y por crear un ambiente donde nos sentimos valorados.</p>
+                
+                <p><strong>Que Dios la bendiga con muchos años más de vida, salud y éxitos. ¡Feliz cumpleaños, querida y apreciada Dra. Olga!</strong></p>
+                
+                <div class="signature">Con cariño, Gloria Alzate 💝</div>
+            </div>
+
+            <div class="team-logo">
+                <div class="team-logo-text">🟢 Equipo Campesena 🟢</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio automático con autoplay -->
+    <audio id="backgroundMusic" loop>
+        <source src="audio2.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- Control de audio flotante -->
+    <div class="audio-control" id="audioControl">
+        <button class="audio-btn" id="audioBtn" title="Pausar/Reproducir música">
+            🔇
+        </button>
+    </div>
+
+    <script>
+        // Crear confeti animado
+        function createConfetti() {
+            const colors = ['🎊', '🎉', '⭐', '✨', '🌟', '💫', '🎁'];
+            const decorations = document.getElementById('decorations');
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                decorations.appendChild(confetti);
+            }
+        }
+
+        // Control del botón de video
+        const playVideoBtn = document.getElementById('playVideoBtn');
+        playVideoBtn.addEventListener('click', function() {
+            window.open('https://www.youtube.com/watch?v=sMNv7C_zKl0', '_blank');
+        });
+
+        // Control de audio de fondo
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const audioBtn = document.getElementById('audioBtn');
+        const musicStartBtn = document.getElementById('musicStartBtn');
+        let isPlaying = false;
+        
+        // Configurar volumen inicial
+        backgroundMusic.volume = 0.7;
+
+        // Botón grande para iniciar música
+        musicStartBtn.addEventListener('click', function() {
+            if (!isPlaying) {
+                backgroundMusic.play().then(() => {
+                    isPlaying = true;
+                    musicStartBtn.textContent = '🎶 Música Reproduciendo 🎶';
+                    musicStartBtn.classList.add('playing');
+                    audioBtn.textContent = '🔊';
+                }).catch(error => {
+                    alert('⚠️ Error al reproducir audio.\n\nAsegúrate de que el archivo "audio2.mp3" esté en la misma carpeta que este archivo HTML.');
+                });
+            } else {
+                backgroundMusic.pause();
+                isPlaying = false;
+                musicStartBtn.textContent = '🎵 Iniciar Música 🎵';
+                musicStartBtn.classList.remove('playing');
+                audioBtn.textContent = '🔇';
+            }
+        });
+
+        // Toggle play/pause del botón flotante
+        audioBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                audioBtn.textContent = '🔇';
+                musicStartBtn.textContent = '🎵 Iniciar Música 🎵';
+                musicStartBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                backgroundMusic.play().then(() => {
+                    audioBtn.textContent = '🔊';
+                    musicStartBtn.textContent = '🎶 Música Reproduciendo 🎶';
+                    musicStartBtn.classList.add('playing');
+                    isPlaying = true;
+                }).catch(error => {
+                    alert('⚠️ Error al reproducir. Verifica que "audio2.mp3" esté en la misma carpeta.');
+                });
+            }
+        });
+
+        // Iniciar confeti al cargar
+        window.addEventListener('load', createConfetti);
+    </script>
+</body>
+</html>
